@@ -11,7 +11,7 @@
    Ej: "  Ana  " → "ana" | " HOLA " → "hola"
 -------------------------------------------------------------------------- */
 function limpiarInput(str) {
-  // TU CÓDIGO AQUÍ 👇
+  return str.trim().toLowerCase();
 }
 
 /* --------------------------------------------------------------------------
@@ -20,7 +20,7 @@ function limpiarInput(str) {
    Ej: "ana@mail.com" → true | "sinArroba" → false
 -------------------------------------------------------------------------- */
 function esEmailValido(email) {
-  // TU CÓDIGO AQUÍ 👇
+  return email.includes("@") && email.includes(".");
 }
 
 /* --------------------------------------------------------------------------
@@ -29,7 +29,7 @@ function esEmailValido(email) {
    Ej: "12345678" → true | "1234567" → false
 -------------------------------------------------------------------------- */
 function esPasswordLarga(pass) {
-  // TU CÓDIGO AQUÍ 👇
+  return pass.length >= 8;
 }
 
 /* --------------------------------------------------------------------------
@@ -39,7 +39,7 @@ function esPasswordLarga(pass) {
    Ej: "Hola Mundo" → "hola-mundo" | "Mi Blog Post" → "mi-blog-post"
 -------------------------------------------------------------------------- */
 function slugify(titulo) {
-  // TU CÓDIGO AQUÍ 👇
+  return titulo.toLowerCase().replace(/\s+/g, "-");
 }
 
 /* --------------------------------------------------------------------------
@@ -48,7 +48,8 @@ function slugify(titulo) {
    Ej: "item-42" → 42 | "item-7" → 7
 -------------------------------------------------------------------------- */
 function extraerId(str) {
-  // TU CÓDIGO AQUÍ 👇
+  const partes = str.split("-");
+  return parseInt(partes[1], 10);
 }
 
 /* --------------------------------------------------------------------------
@@ -58,7 +59,9 @@ function extraerId(str) {
    Ej: "12345678" → "****5678" | "1234567890123456" → "************3456"
 -------------------------------------------------------------------------- */
 function mascararTarjeta(num) {
-  // TU CÓDIGO AQUÍ 👇
+  const ultimos4 = num.slice(-4);
+  const asteriscos = "*".repeat(num.length - 4);
+  return asteriscos + ultimos4;
 }
 
 /* --------------------------------------------------------------------------
@@ -67,7 +70,7 @@ function mascararTarjeta(num) {
    Ej: "abc123def456" → "123456" | "hola99" → "99"
 -------------------------------------------------------------------------- */
 function soloNumeros(str) {
-  // TU CÓDIGO AQUÍ 👇
+  return str.replace(/\D/g, "");
 }
 
 /* --------------------------------------------------------------------------
@@ -76,7 +79,8 @@ function soloNumeros(str) {
    Ej: "neri" → "Neri" | "JUAN" → "Juan"
 -------------------------------------------------------------------------- */
 function capitalizar(str) {
-  // TU CÓDIGO AQUÍ 👇
+  if (str.length === 0) return str;
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
 /* --------------------------------------------------------------------------
@@ -86,7 +90,10 @@ function capitalizar(str) {
    Ej: ("Hola Mundo", 4) → "Hola..." | ("Hola", 10) → "Hola"
 -------------------------------------------------------------------------- */
 function limitarTexto(str, limit) {
-  // TU CÓDIGO AQUÍ 👇
+  if (str.length > limit) {
+    return str.slice(0, limit) + "...";
+  }
+  return str;
 }
 
 /* --------------------------------------------------------------------------
@@ -95,7 +102,8 @@ function limitarTexto(str, limit) {
    Ej: "foto.png" → "png" | "archivo.test.js" → "js"
 -------------------------------------------------------------------------- */
 function obtenerExtension(file) {
-  // TU CÓDIGO AQUÍ 👇
+  const partes = file.split(".");
+  return partes[partes.length - 1];
 }
 
 // 🚨 ¡NO TOCAR! Exportación para los tests

@@ -11,7 +11,11 @@
    Ej: 65 → "01:05" | 9 → "00:09" | 120 → "02:00"
 -------------------------------------------------------------------------- */
 function segundosAMinutos(s) {
-  // TU CÓDIGO AQUÍ 👇
+  const minutos = Math.floor(s / 60);
+  const segundosResto = s % 60;
+  const mm = String(minutos).padStart(2, "0");
+  const ss = String(segundosResto).padStart(2, "0");
+  return `${mm}:${ss}`;
 }
 
 /* --------------------------------------------------------------------------
@@ -20,7 +24,7 @@ function segundosAMinutos(s) {
    Ej: 3500 → 3 | 1000 → 1 | 999 → 0
 -------------------------------------------------------------------------- */
 function msASegundos(ms) {
-  // TU CÓDIGO AQUÍ 👇
+  return Math.floor(ms / 1000);
 }
 
 /* --------------------------------------------------------------------------
@@ -29,7 +33,7 @@ function msASegundos(ms) {
    Ej: 3601 → true | 3600 → false
 -------------------------------------------------------------------------- */
 function esMasDeUnaHora(s) {
-  // TU CÓDIGO AQUÍ 👇
+  return s > 3600;
 }
 
 /* --------------------------------------------------------------------------
@@ -38,7 +42,7 @@ function esMasDeUnaHora(s) {
    Ej: (en 2026) → 2026
 -------------------------------------------------------------------------- */
 function obtenerAnio() {
-  // TU CÓDIGO AQUÍ 👇
+  return new Date().getFullYear();
 }
 
 /* --------------------------------------------------------------------------
@@ -48,7 +52,7 @@ function obtenerAnio() {
    Ej: (5000, 8500) → 3
 -------------------------------------------------------------------------- */
 function diferenciaEnSegundos(inicio, fin) {
-  // TU CÓDIGO AQUÍ 👇
+  return Math.floor(Math.abs(fin - inicio) / 1000);
 }
 
 /* --------------------------------------------------------------------------
@@ -58,7 +62,10 @@ function diferenciaEnSegundos(inicio, fin) {
    Tip: padStart(2, "0") para el día y el mes.
 -------------------------------------------------------------------------- */
 function formatearFechaCorta(date) {
-  // TU CÓDIGO AQUÍ 👇
+  const dia = String(date.getDate()).padStart(2, "0");
+  const mes = String(date.getMonth() + 1).padStart(2, "0");
+  const anio = date.getFullYear();
+  return `${dia}/${mes}/${anio}`;
 }
 
 /* --------------------------------------------------------------------------
@@ -68,7 +75,9 @@ function formatearFechaCorta(date) {
    Ej: (new Date(2026,0,1), 10) → Date equivalente al 11/01/2026
 -------------------------------------------------------------------------- */
 function sumarDias(date, dias) {
-  // TU CÓDIGO AQUÍ 👇
+  const nuevaFecha = new Date(date);
+  nuevaFecha.setDate(date.getDate() + dias);
+  return nuevaFecha;
 }
 
 /* --------------------------------------------------------------------------
@@ -77,7 +86,8 @@ function sumarDias(date, dias) {
    Ej: new Date(2026, 2, 28) → true (sábado)
 -------------------------------------------------------------------------- */
 function esFinDeSemana(date) {
-  // TU CÓDIGO AQUÍ 👇
+  const dia = date.getDay();
+  return dia === 0 || dia === 6;
 }
 
 /* --------------------------------------------------------------------------
@@ -88,7 +98,14 @@ function esFinDeSemana(date) {
    - resto   → "Buenas noches"
 -------------------------------------------------------------------------- */
 function obtenerSaludo() {
-  // TU CÓDIGO AQUÍ 👇
+  const hora = new Date().getHours();
+  if (hora >= 6 && hora < 12) {
+    return "Buenos días";
+  } else if (hora >= 12 && hora < 20) {
+    return "Buenas tardes";
+  } else {
+    return "Buenas noches";
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -97,7 +114,11 @@ function obtenerSaludo() {
    Ej: 75500 → { min: 1, seg: 15, ms: 500 }
 -------------------------------------------------------------------------- */
 function tiempoRestante(ms) {
-  // TU CÓDIGO AQUÍ 👇
+  const minutos = Math.floor(ms / 60000);
+  const restante = ms % 60000;
+  const segundos = Math.floor(restante / 1000);
+  const milisegundos = restante % 1000;
+  return { min: minutos, seg: segundos, ms: milisegundos };
 }
 
 // 🚨 ¡NO TOCAR! Exportación para los tests

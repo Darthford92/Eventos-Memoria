@@ -11,7 +11,7 @@
    Ej: 0 → 1 | 99 → 1 | 100 → 2 | 250 → 3
 -------------------------------------------------------------------------- */
 function calcularNivel(xp) {
-  // TU CÓDIGO AQUÍ 👇
+  return Math.floor(xp / 100) + 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -21,7 +21,7 @@ function calcularNivel(xp) {
    Ej: (50, 200) → 25 | (200, 200) → 100 | (0, 100) → 0
 -------------------------------------------------------------------------- */
 function porcentajeProgreso(xp, total) {
-  // TU CÓDIGO AQUÍ 👇
+  return Math.round((xp / total) * 100);
 }
 
 /* --------------------------------------------------------------------------
@@ -30,7 +30,7 @@ function porcentajeProgreso(xp, total) {
    Ej: (200, 150) → true | (150, 150) → false | (100, 200) → false
 -------------------------------------------------------------------------- */
 function esNuevoRecord(actual, max) {
-  // TU CÓDIGO AQUÍ 👇
+  return actual > max;
 }
 
 /* --------------------------------------------------------------------------
@@ -40,7 +40,7 @@ function esNuevoRecord(actual, max) {
    Ej: [30, 10, 50, 20] → [50, 30, 20, 10]
 -------------------------------------------------------------------------- */
 function ordenarRanking(arr) {
-  // TU CÓDIGO AQUÍ 👇
+  return [...arr].sort((a, b) => b - a);
 }
 
 /* --------------------------------------------------------------------------
@@ -49,7 +49,8 @@ function ordenarRanking(arr) {
    Ej: [30, 10, 50, 20, 80] → [80, 50, 30]
 -------------------------------------------------------------------------- */
 function topTres(arr) {
-  // TU CÓDIGO AQUÍ 👇
+  const ordenado = [...arr].sort((a, b) => b - a);
+  return ordenado.slice(0, 3);
 }
 
 /* --------------------------------------------------------------------------
@@ -59,7 +60,7 @@ function topTres(arr) {
    Ej: → 1711900000000 (varía en cada llamada)
 -------------------------------------------------------------------------- */
 function generarId() {
-  // TU CÓDIGO AQUÍ 👇
+  return Date.now();
 }
 
 /* --------------------------------------------------------------------------
@@ -68,7 +69,7 @@ function generarId() {
    Ej: (10, 1.5) → 15 | (7, 1.3) → 9 | (100, 2) → 200
 -------------------------------------------------------------------------- */
 function aplicarMultiplicador(puntos, bonus) {
-  // TU CÓDIGO AQUÍ 👇
+  return Math.floor(puntos * bonus);
 }
 
 /* --------------------------------------------------------------------------
@@ -77,7 +78,7 @@ function aplicarMultiplicador(puntos, bonus) {
    Ej: 3 → true | 4 → true | 2 → false
 -------------------------------------------------------------------------- */
 function estaBloqueado(intentos) {
-  // TU CÓDIGO AQUÍ 👇
+  return intentos >= 3;
 }
 
 /* --------------------------------------------------------------------------
@@ -86,7 +87,7 @@ function estaBloqueado(intentos) {
    Ej: 1 → "1º" | 2 → "2º" | 10 → "10º"
 -------------------------------------------------------------------------- */
 function formatearPosicion(pos) {
-  // TU CÓDIGO AQUÍ 👇
+  return pos + "º";
 }
 
 /* --------------------------------------------------------------------------
@@ -97,7 +98,10 @@ function formatearPosicion(pos) {
    Ej: (0, 0, 3, 4) → 5 | (0, 0, 1, 1) → 1.41
 -------------------------------------------------------------------------- */
 function calcularDistancia(x1, y1, x2, y2) {
-  // TU CÓDIGO AQUÍ 👇
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const distancia = Math.sqrt(dx * dx + dy * dy);
+  return Math.round(distancia * 100) / 100;
 }
 
 // 🚨 ¡NO TOCAR! Exportación para los tests
