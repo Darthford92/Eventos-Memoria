@@ -11,7 +11,7 @@
    Ej: { nombre: "Ana" } → '{"nombre":"Ana"}'
 -------------------------------------------------------------------------- */
 function empaquetar(obj) {
-  // TU CÓDIGO AQUÍ 👇
+  return JSON.stringify(obj);
 }
 
 /* --------------------------------------------------------------------------
@@ -20,7 +20,7 @@ function empaquetar(obj) {
    Ej: '{"nombre":"Ana"}' → { nombre: "Ana" }
 -------------------------------------------------------------------------- */
 function desempaquetar(str) {
-  // TU CÓDIGO AQUÍ 👇
+  return JSON.parse(str);
 }
 
 /* --------------------------------------------------------------------------
@@ -30,7 +30,12 @@ function desempaquetar(str) {
    Ej: '{"a":1}' → true | 'hola mundo' → false
 -------------------------------------------------------------------------- */
 function esJsonValido(str) {
-  // TU CÓDIGO AQUÍ 👇
+  try {
+    JSON.parse(str);
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -40,7 +45,7 @@ function esJsonValido(str) {
    Ej: ({ tema: "oscuro" }, "tema") → true
 -------------------------------------------------------------------------- */
 function existeClave(config, key) {
-  // TU CÓDIGO AQUÍ 👇
+  return config.hasOwnProperty(key);
 }
 
 /* --------------------------------------------------------------------------
@@ -49,7 +54,7 @@ function existeClave(config, key) {
    Ej: ["Ana", "Luis", "Marta"] → "Ana,Luis,Marta"
 -------------------------------------------------------------------------- */
 function serializarLista(arr) {
-  // TU CÓDIGO AQUÍ 👇
+  return arr.join(",");
 }
 
 /* --------------------------------------------------------------------------
@@ -58,7 +63,7 @@ function serializarLista(arr) {
    Ej: ["Ana", null, "Luis", undefined] → ["Ana", "Luis"]
 -------------------------------------------------------------------------- */
 function limpiarNulos(arr) {
-  // TU CÓDIGO AQUÍ 👇
+  return arr.filter(item => item !== null && item !== undefined);
 }
 
 /* --------------------------------------------------------------------------
@@ -69,7 +74,7 @@ function limpiarNulos(arr) {
        → { tema: "claro", idioma: "es" }
 -------------------------------------------------------------------------- */
 function fusionarConfig(user, def) {
-  // TU CÓDIGO AQUÍ 👇
+  return { ...def, ...user };
 }
 
 /* --------------------------------------------------------------------------
@@ -78,7 +83,7 @@ function fusionarConfig(user, def) {
    Ej: { a: 1, b: 2, c: 3 } → 3
 -------------------------------------------------------------------------- */
 function contarPropiedades(obj) {
-  // TU CÓDIGO AQUÍ 👇
+  return Object.keys(obj).length;
 }
 
 /* --------------------------------------------------------------------------
@@ -88,7 +93,9 @@ function contarPropiedades(obj) {
    Ej: "true" → "✅" | "false" → "❌" | "otro" → "❓"
 -------------------------------------------------------------------------- */
 function claveAEmojis(str) {
-  // TU CÓDIGO AQUÍ 👇
+  if (str === "true") return "✅";
+  if (str === "false") return "❌";
+  return "❓";
 }
 
 /* --------------------------------------------------------------------------
@@ -98,7 +105,7 @@ function claveAEmojis(str) {
    Ej: { x: 1 } → { x: 1 } (otro objeto, mismos valores)
 -------------------------------------------------------------------------- */
 function clonarSeguro(obj) {
-  // TU CÓDIGO AQUÍ 👇
+  return JSON.parse(JSON.stringify(obj));
 }
 
 // 🚨 ¡NO TOCAR! Exportación para los tests

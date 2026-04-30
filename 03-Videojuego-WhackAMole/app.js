@@ -43,6 +43,12 @@ const textoFinal = document.querySelector("#texto-final");
 // ============================================================
 function cargarHighScore() {
   // TU CÓDIGO AQUÍ 👇
+  const recordGuardado = localStorage.getItem("whack-highscore");
+  if (recordGuardado !== null) {
+    displayHighScore.textContent = recordGuardado;
+  } else {
+    displayHighScore.textContent = "0";
+  }
 }
 
 // ============================================================
@@ -59,6 +65,13 @@ function cargarHighScore() {
 // ============================================================
 function actualizarHighScore() {
   // TU CÓDIGO AQUÍ 👇
+  const recordActual = Number(localStorage.getItem("whack-highscore")) || 0;
+  if (puntaje > recordActual) {
+    localStorage.setItem("whack-highscore", puntaje);
+    displayHighScore.textContent = puntaje;
+    return true;
+  }
+  return false;
 }
 
 // ============================================================
@@ -74,6 +87,8 @@ function actualizarHighScore() {
 // ============================================================
 function hoyoAleatorio() {
   // TU CÓDIGO AQUÍ 👇
+  const indice = Math.floor(Math.random() * hoyos.length);
+  return hoyos[indice];
 }
 
 // ============================================================
@@ -95,6 +110,26 @@ function hoyoAleatorio() {
 // ============================================================
 function mostrarTopo() {
   // TU CÓDIGO AQUÍ 👇
+  // 1. Ocultar el topo anterior si existe
+  if (hoyoActivo !== null) {
+    hoyoActivo.classList.remove("visible");
+  }
+
+  // 2. Elegir un nuevo hoyo
+  const nuevoHoyo = hoyoAleatorio();
+  hoyoActivo = nuevoHoyo;
+
+  // 3. Mostrar el topo
+  hoyoActivo.classList.add("visible");
+
+  // 4. Programar su ocultación automática después de 800 ms
+  setTimeout(() => {
+    // Solo si el topo sigue siendo el mismo (no fue golpeado)
+    if (hoyoActivo === nuevoHoyo) {
+      hoyoActivo.classList.remove("visible");
+      hoyoActivo = null;
+    }
+  }, 800);
 }
 
 // ============================================================
@@ -114,6 +149,32 @@ function mostrarTopo() {
 // ============================================================
 function golpearTopo(evento) {
   // TU CÓDIGO AQUÍ 👇
+  // 1.
+  if (!juegoActivo) return;
+
+  // 2.
+  const hoyo = evento.currentTarget;
+
+  // 3.
+  if (!hoyo.classList.contains("visible")) return;
+
+  // 4.
+  puntaje++;
+  displayPuntaje.textContent = puntaje;
+
+  // 5.
+  hoyo.classList.remove("visible");
+  hoyo.classList.add("golpeado");
+
+  // 6.
+  setTimeout(() => {
+    hoyo.classList.remove("golpeado");
+  }, 300);
+
+  // 7.
+  if (hoyoActivo === hoyo) {
+    hoyoActivo = null;
+  }
 }
 
 // ============================================================
@@ -137,6 +198,34 @@ function golpearTopo(evento) {
 // ============================================================
 function iniciarPartida() {
   // TU CÓDIGO AQUÍ 👇
+  // 1.
+  puntaje = 0;
+  tiempoRestante = 30;
+  juegoActivo = true;
+
+  // 2.
+  displayPuntaje.textContent = puntaje;
+  displayTiempo.textContent = tiempoRestante;
+  mensajeFinal.classList.add("oculto");
+
+  // 3.
+  btnIniciar.disabled = true;
+
+  // 4.
+  mostrarTopo();
+
+  // 5.
+  intervaloTopo = setInterval(mostrarTopo, 900);
+
+  // 6.
+  intervaloTimer = setInterval(() => {
+    tiempoRestante--;
+    displayTiempo.textContent = tiempoRestante;
+
+    if (tiempoRestante === 0) {
+      terminarPartida();
+    }
+  }, 1000);
 }
 
 // ============================================================
@@ -157,6 +246,35 @@ function iniciarPartida() {
 // ============================================================
 function terminarPartida() {
   // TU CÓDIGO AQUÍ 👇
+  // 1.
+  juegoActivo = false;
+
+  // 2.
+  clearInterval(intervaloTopo);
+  clearInterval(intervaloTimer);
+
+  // 3.
+  if (hoyoActivo !== null) {
+    hoyoActivo.classList.remove("visible");
+    hoyoActivo = null;
+  }
+
+  // 4.
+  const esRecord = actualizarHighScore();
+
+  // 5.
+  if (esRecord) {
+    textoFinal.textContent = `¡Fin del juego! Puntaje: ${puntaje}. ¡NUEVO RÉCORD! 🏆`;
+  } else {
+    textoFinal.textContent = `¡Fin del juego! Puntaje: ${puntaje}. Récord actual: ${displayHighScore.textContent}`;
+  }
+
+  // 6.
+  mensajeFinal.classList.remove("oculto");
+
+  // 7.
+  btnIniciar.disabled = false;
+  btnIniciar.textContent = "🔄 Jugar de nuevo";
 }
 
 // ============================================================
@@ -173,6 +291,11 @@ function terminarPartida() {
 // ============================================================
 
 // TU CÓDIGO AQUÍ 👇
+btnIniciar.addEventListener("click", iniciarPartida);
+
+hoyos.forEach((hoyo) => {
+  hoyo.addEventListener("click", golpearTopo);
+});
 
 // ============================================================
 // 🚀 ARRANQUE — Ya está escrito, no lo toques
